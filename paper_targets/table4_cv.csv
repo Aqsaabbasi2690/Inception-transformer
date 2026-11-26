@@ -1,0 +1,5 @@
+dataset,baseline_mean,baseline_std,inceptive_mean,inceptive_std
+Emotion,80.8,1.27,81.38,1.19
+Irony,77.49,1.2,78.1,1.27
+OHSUMED,65.06,1.35,72.57,0.62
+CAVES,71.88,0.94,72.86,0.88

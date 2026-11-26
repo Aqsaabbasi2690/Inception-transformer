@@ -1,0 +1,179 @@
+﻿===== GIT
+git : fatal: your current branch 'master' does not have any commits yet
+At line:3 char:16
++   "===== GIT"; git log --oneline -15 2>&1; git status --short 2>&1 |  ...
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: your cur...any commits yet:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+?? .gitignore
+?? README.md
+?? architecture_code.txt
+?? configs/
+?? notebooks/
+?? paper_targets/
+?? requirements.txt
+?? scripts/
+?? src/
+===== FOLDER FILE COUNTS
+configs        8 files
+data           60 files
+outputs        327 files
+paper_targets  7 files
+src\models     8 files
+notebooks      1 files
+===== DATA
+         0 KB  data\processed\.gitkeep
+         0 KB  data\processed\caves\label_names.json
+       519 KB  data\processed\caves\test.csv
+     1,834 KB  data\processed\caves\train.csv
+       260 KB  data\processed\caves\val.csv
+         0 KB  data\processed\emotion\label_names.json
+       133 KB  data\processed\emotion\test.csv
+       307 KB  data\processed\emotion\train.csv
+        35 KB  data\processed\emotion\val.csv
+         0 KB  data\processed\irony\label_names.json
+        68 KB  data\processed\irony\test.csv
+       232 KB  data\processed\irony\train.csv
+        77 KB  data\processed\irony\val.csv
+         0 KB  data\raw\.gitkeep
+        35 KB  data\raw\caves\LICENSE
+         2 KB  data\raw\caves\README.md
+         1 KB  data\raw\caves\gold_summaries\A1\conspiracy.txt
+         1 KB  data\raw\caves\gold_summaries\A1\country.txt
+         1 KB  data\raw\caves\gold_summaries\A1\ineffective.txt
+         1 KB  data\raw\caves\gold_summaries\A1\ingredients.txt
+         1 KB  data\raw\caves\gold_summaries\A1\mandatory.txt
+         2 KB  data\raw\caves\gold_summaries\A1\pharma.txt
+         1 KB  data\raw\caves\gold_summaries\A1\political.txt
+         2 KB  data\raw\caves\gold_summaries\A1\rushed.txt
+         2 KB  data\raw\caves\gold_summaries\A1\side-effect.txt
+         1 KB  data\raw\caves\gold_summaries\A1\unnecessary.txt
+         2 KB  data\raw\caves\gold_summaries\A2\conspiracy.txt
+         2 KB  data\raw\caves\gold_summaries\A2\country.txt
+         1 KB  data\raw\caves\gold_summaries\A2\ineffective.txt
+         2 KB  data\raw\caves\gold_summaries\A2\ingredients.txt
+===== CONFIGS
+.gitkeep
+bangla.yaml
+base.yaml
+caves.yaml
+emotion.yaml
+irony.yaml
+models.yaml
+ohsumed.yaml
+===== OUTPUTS (results files)
+2026-11-10 15:51  outputs\results\emotion\DeBERTa-v3_baseline_seed0.json
+2026-11-10 15:51  outputs\logs\emotion\DeBERTa-v3_baseline_seed0.log
+2026-11-10 15:59  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed0.json
+2026-11-10 15:59  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed0.log
+2026-11-10 16:06  outputs\results\emotion\DeBERTa-v3_baseline_seed1.json
+2026-11-10 16:06  outputs\logs\emotion\DeBERTa-v3_baseline_seed1.log
+2026-11-10 16:15  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed1.json
+2026-11-10 16:15  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed1.log
+2026-11-10 16:22  outputs\results\emotion\DeBERTa-v3_baseline_seed2.json
+2026-11-10 16:22  outputs\logs\emotion\DeBERTa-v3_baseline_seed2.log
+2026-11-10 16:30  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed2.json
+2026-11-10 16:30  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed2.log
+2026-11-10 16:38  outputs\results\emotion\DeBERTa-v3_baseline_seed3.json
+2026-11-10 16:38  outputs\logs\emotion\DeBERTa-v3_baseline_seed3.log
+2026-11-10 16:46  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed3.json
+2026-11-10 16:46  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed3.log
+2026-11-10 16:54  outputs\results\emotion\DeBERTa-v3_baseline_seed4.json
+2026-11-10 16:54  outputs\logs\emotion\DeBERTa-v3_baseline_seed4.log
+2026-11-10 17:02  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed4.json
+2026-11-10 17:02  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed4.log
+2026-11-10 17:09  outputs\results\emotion\DeBERTa-v3_baseline_seed5.json
+2026-11-10 17:09  outputs\logs\emotion\DeBERTa-v3_baseline_seed5.log
+2026-11-10 17:17  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed5.json
+2026-11-10 17:17  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed5.log
+2026-11-10 17:25  outputs\results\emotion\DeBERTa-v3_baseline_seed6.json
+2026-11-10 17:25  outputs\logs\emotion\DeBERTa-v3_baseline_seed6.log
+2026-11-10 17:33  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed6.json
+2026-11-10 17:33  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed6.log
+2026-11-10 17:40  outputs\results\emotion\DeBERTa-v3_baseline_seed7.json
+2026-11-10 17:40  outputs\logs\emotion\DeBERTa-v3_baseline_seed7.log
+2026-11-10 17:48  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed7.json
+2026-11-10 17:48  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed7.log
+2026-11-10 17:55  outputs\results\emotion\DeBERTa-v3_baseline_seed8.json
+2026-11-10 17:55  outputs\logs\emotion\DeBERTa-v3_baseline_seed8.log
+2026-11-10 18:03  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed8.json
+2026-11-10 18:03  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed8.log
+2026-11-10 18:10  outputs\results\emotion\DeBERTa-v3_baseline_seed9.json
+2026-11-10 18:10  outputs\logs\emotion\DeBERTa-v3_baseline_seed9.log
+2026-11-10 18:18  outputs\results\emotion\DeBERTa-v3_inceptive_c16_seed9.json
+2026-11-10 18:18  outputs\logs\emotion\DeBERTa-v3_inceptive_c16_seed9.log
+===== CHECKPOINTS
+===== PAPER_TARGETS
+--- .gitkeep
+--- README.md
+# Paper targets
+
+Numbers copied from Inceptive Transformers (EMNLP 2025), Tables 2-6.
+- Every number is the mean of 10 runs on the test set.
+- 10-fold CV (Table 4) skips the Bangla dataset.
+- Use these only to compare against your own results.
+--- table2_multiclass.csv
+dataset,model,accuracy,inference_time_s
+Irony,BERTweet,82.69,1.59
+Irony,iBERTweet-16,84.51,1.62
+Irony,RoBERTa,75.15,1.6
+Irony,iRoBERTa-32,77.08,1.68
+Irony,ModernBERT,67.77,1.85
+Irony,iMB-32,70.41,1.93
+Irony,DeBERTa v3,77.27,1.89
+Irony,iDBv3-16,82.02,1.96
+Emotion,BERTweet,83.29,2.83
+Emotion,iBERTweet-64,84.11,2.93
+Emotion,RoBERTa,81.69,2.88
+Emotion,iRoBERTa-16,82.42,3.0
+Emotion,ModernBERT,76.1,3.41
+Emotion,iMB-16,78.7,3.47
+--- table3_multilabel.csv
+dataset,model,f1,inference_time_s
+OHSUMED,BioBERT,63.5,53.88
+OHSUMED,iBioBERT-128,72.34,58.74
+OHSUMED,BioBERT-Large,73.12,154.0
+OHSUMED,iBioBERT-Large-128,74.77,158.01
+OHSUMED,RoBERTa,61.53,67.42
+OHSUMED,iRoBERTa-128,65.44,74.44
+OHSUMED,ModernBERT,56.71,72.95
+OHSUMED,iMB-128,64.07,77.17
+OHSUMED,DeBERTa v3,55.47,83.27
+OHSUMED,iDBv3-128,60.98,87.57
+CAVES,CT-BERT,74.24,10.27
+CAVES,iCTBERT-16,74.86,10.56
+CAVES,BioBERT-Large,71.0,10.75
+CAVES,iBioBERT-Large-16,72.32,11.02
+--- table4_cv.csv
+dataset,baseline_mean,baseline_std,inceptive_mean,inceptive_std
+Emotion,80.8,1.27,81.38,1.19
+Irony,77.49,1.2,78.1,1.27
+OHSUMED,65.06,1.35,72.57,0.62
+CAVES,71.88,0.94,72.86,0.88
+--- table5_wilcoxon.csv
+dataset,baseline,inceptive,gain_pct,p_value
+Emotion,BERTweet,iBT-64,0.98,0.00195
+Emotion,ModernBERT,iMB-16,3.42,0.00195
+Irony,BERTweet,iBT-16,2.2,0.00585
+Irony,ModernBERT,iMB-16,4.33,0.00195
+Irony,DeBERTa,iDB-16,6.14,0.00195
+OHSUMED,BioBERT,iBB-128,13.92,0.00195
+OHSUMED,ModernBERT,iMB-128,12.98,0.00195
+OHSUMED,DeBERTa,iDB-128,9.93,0.00195
+CAVES,RoBERTa,iRoB-32,1.41,0.00195
+CAVES,ModernBERT,iMB-32,5.24,0.00195
+CAVES,DeBERTa,iDB-32,3.78,0.00195
+Bangla,XLM-R,iXLM-16,0.94,0.00195
+--- table6_ablation.csv
+model_dataset,full,k2,k3,k5,k7,no_conv,no_attn,no_dense
+iBT Emotion,84.11,83.82,83.63,83.06,83.79,83.27,83.63,83.51
+iBT Irony,84.51,83.8,83.42,83.24,83.85,82.61,82.61,82.48
+iBB OHSUMED,72.34,70.09,69.93,71.11,69.73,67.27,71.54,69.0
+iRoB CAVES,72.11,71.98,71.68,71.97,71.49,71.5,71.31,71.38
+===== README (first 40 lines)
+===== ENV
+Python 3.11.9
+torch 2.11.0+cu128 cuda True transformers 4.48.3
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA RTX A4500, 1036 MiB, 20470 MiB

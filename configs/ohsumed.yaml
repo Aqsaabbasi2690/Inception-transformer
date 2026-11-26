@@ -1,0 +1,16 @@
+source: Table 3
+task: multilabel
+num_labels: 23
+max_len: 512
+weight_decay: 0.0001
+models:
+- name: BioBERT
+  best_channels: 128
+- name: BioBERT-Large
+  best_channels: 128
+- name: RoBERTa
+  best_channels: 128
+- name: ModernBERT
+  best_channels: 128
+- name: DeBERTa-v3
+  best_channels: 128

@@ -1,0 +1,10 @@
+source: Table 2
+task: multiclass
+num_labels: 6
+max_len: 128
+weight_decay: 0.001
+models:
+- name: BanglaBERT
+  best_channels: 16
+- name: XLM-R
+  best_channels: 16

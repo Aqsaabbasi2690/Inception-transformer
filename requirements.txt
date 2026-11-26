@@ -1,0 +1,14 @@
+transformers==4.48.3
+numpy
+scipy
+pandas
+scikit-learn
+datasets
+tqdm
+pyyaml
+matplotlib
+seaborn
+sentencepiece
+protobuf
+accelerate
+emoji

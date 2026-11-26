@@ -1,0 +1,14 @@
+source: Table 2
+task: multiclass
+num_labels: 4
+max_len: 128
+weight_decay: 0.001
+models:
+- name: BERTweet
+  best_channels: 64
+- name: RoBERTa
+  best_channels: 16
+- name: ModernBERT
+  best_channels: 16
+- name: DeBERTa-v3
+  best_channels: 16

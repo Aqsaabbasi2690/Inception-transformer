@@ -1,0 +1,32 @@
+source: Paper Table 1 and Section 4.2
+batch_size: 32
+epochs: 12
+lr: 1.0e-05
+weight_decay: 0.001
+grad_clip: 1.0
+optimizer: adamw
+scheduler: cosine
+sigmoid_threshold: 0.5
+baseline_dropout: 0.3
+n_runs: 10
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+inception_kernel_sizes:
+- 2
+- 3
+- 5
+- 7
+dense_dim: 512
+num_attention_heads: TODO
+attention_dropout: TODO
+inception_dropout: TODO
+warmup_steps: TODO

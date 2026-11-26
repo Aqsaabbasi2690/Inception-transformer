@@ -1,0 +1,27 @@
+BERTweet:
+  hf_id: vinai/bertweet-base
+  status: VERIFY
+RoBERTa:
+  hf_id: roberta-base
+  status: VERIFY
+DeBERTa-v3:
+  hf_id: microsoft/deberta-v3-base
+  status: VERIFY
+ModernBERT:
+  hf_id: answerdotai/ModernBERT-base
+  status: VERIFY
+BioBERT:
+  hf_id: dmis-lab/biobert-v1.1
+  status: VERIFY
+BioBERT-Large:
+  hf_id: dmis-lab/biobert-large-cased-v1.1
+  status: VERIFY
+CT-BERT:
+  hf_id: digitalepidemiologylab/covid-twitter-bert-v2
+  status: VERIFY
+BanglaBERT:
+  hf_id: csebuetnlp/banglabert
+  status: VERIFY
+XLM-R:
+  hf_id: xlm-roberta-base
+  status: VERIFY
