@@ -1,10 +1,11 @@
-"""Run the experiment grid by calling src.train once per job. Safe to stop (Ctrl+C) and resume:
+﻿"""Run the experiment grid by calling src.train once per job. Safe to stop (Ctrl+C) and resume:
 finished runs are detected by their result JSON and skipped.
 
 Examples:
   python scripts/run_sweep.py --datasets irony emotion --dry_run
   python scripts/run_sweep.py --datasets irony --models BERTweet --seeds 0 1 2 3 4 5 6 7 8 9
   python scripts/run_sweep.py --datasets irony --models BERTweet --channels 16 32 64 128 --variants inceptive
+  python scripts/run_sweep.py --datasets irony --models BERTweet --variants inceptive --pool masked
 """
 import argparse
 import subprocess
@@ -14,6 +15,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from src import expflags  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--datasets", nargs="+", required=True)
 ap.add_argument("--models", nargs="*", help="default: all models listed in the dataset config")
@@ -22,11 +26,16 @@ ap.add_argument("--variants", nargs="+", default=["baseline", "inceptive"])
 ap.add_argument("--channels", nargs="+", type=int, help="default: paper's best channels per model")
 ap.add_argument("--amp", action="store_true")
 ap.add_argument("--dry_run", action="store_true")
+expflags.add_args(ap)
 args = ap.parse_args()
+if (args.official or args.pool != "mean") and "baseline" in args.variants:
+    ap.error("--official/--pool apply to the inceptive variant only: add --variants inceptive")
+EXP_SUFFIX = expflags.suffix(args.pool, args.head_lr, args.official)
+EXP_CLI = expflags.cli(args.pool, args.head_lr, args.official)
 
 
 def result_path(ds, model, variant, ch, seed):
-    tag = f"{model}_{variant}" + (f"_c{ch}" if variant == "inceptive" else "")
+    tag = f"{model}_{variant}" + (f"_c{ch}" if variant == "inceptive" else "") + EXP_SUFFIX
     return ROOT / "outputs" / "results" / ds / f"{tag}_seed{seed}.json", tag
 
 
@@ -55,7 +64,7 @@ if args.dry_run:
 failed, t_start = [], time.time()
 for i, (ds, model, variant, ch, seed, path, tag) in enumerate(todo, 1):
     cmd = [sys.executable, "-m", "src.train", "--dataset", ds, "--model", model,
-           "--variant", variant, "--seed", str(seed)]
+           "--variant", variant, "--seed", str(seed)] + EXP_CLI
     if ch:
         cmd += ["--channels", str(ch)]
     if args.amp:

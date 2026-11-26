@@ -1,5 +1,7 @@
-"""Train and evaluate ONE run.
+﻿"""Train and evaluate ONE run.
 Example: python -m src.train --dataset irony --model BERTweet --variant inceptive --channels 16 --seed 0
+Improvement experiments (optional, see src/expflags.py):
+  --pool masked | cls_masked   --head_lr 1e-3   --official
 """
 import argparse
 import json
@@ -12,6 +14,7 @@ import torch.nn as nn
 import yaml
 from transformers import AutoTokenizer
 
+from src import expflags
 from src.data import get_loaders
 from src.evaluate import compute_metrics, predict
 from src.models.baseline import BaselineClassifier
@@ -51,7 +54,10 @@ def main():
     ap.add_argument("--amp", action="store_true", help="bf16 autocast (paper used fp32)")
     ap.add_argument("--save_ckpt", action="store_true")
     ap.add_argument("--force", action="store_true")
+    expflags.add_args(ap)
     args = ap.parse_args()
+    if args.variant == "baseline" and (args.official or args.pool != "mean"):
+        ap.error("--official and --pool apply to the inceptive variant only")
 
     base = load_yaml(ROOT / "configs" / "base.yaml")
     dscfg = load_yaml(ROOT / "configs" / f"{args.dataset}.yaml")
@@ -64,8 +70,15 @@ def main():
     heads = or_default(base, "num_attention_heads", 8)
     attn_do = or_default(base, "attention_dropout", 0.1)
     inc_do = or_default(base, "inception_dropout", 0.3)
+    kernels = tuple(base.get("inception_kernel_sizes", (2, 3, 5, 7)))
+    head_kw = {"pool": args.pool}
+    if args.official:
+        o = expflags.OFFICIAL
+        heads, kernels = o["num_heads"], o["kernel_sizes"]
+        head_kw.update(bn_relu=o["bn_relu"], pad_output=o["pad_output"], final_dropout=o["final_dropout"])
 
     tag = f"{args.model}_{args.variant}" + (f"_c{channels}" if args.variant == "inceptive" else "")
+    tag += expflags.suffix(args.pool, args.head_lr, args.official)
     if args.subset:
         tag += f"_subset{args.subset}"
     out_dir = ROOT / "outputs" / "results" / args.dataset
@@ -85,11 +98,18 @@ def main():
     if args.variant == "baseline":
         model = BaselineClassifier(hf_id, C, base["baseline_dropout"])
     else:
-        model = InceptiveClassifier(hf_id, C, channels, heads, inc_do, attn_do, base["dense_dim"])
+        model = InceptiveClassifier(hf_id, C, channels, heads, inc_do, attn_do, base["dense_dim"],
+                                    kernels, **head_kw)
     model.to(device)
 
     crit = nn.CrossEntropyLoss() if task == "multiclass" else nn.BCEWithLogitsLoss()
-    opt = torch.optim.AdamW(model.parameters(), lr=base["lr"], weight_decay=dscfg["weight_decay"])
+    if args.head_lr:  # E2: pretrained backbone keeps the paper's lr, the new randomly initialised head gets head_lr
+        bb = [p for n, p in model.named_parameters() if n.startswith("backbone.")]
+        hd = [p for n, p in model.named_parameters() if not n.startswith("backbone.")]
+        groups = [{"params": bb, "lr": base["lr"]}, {"params": hd, "lr": args.head_lr}]
+    else:
+        groups = model.parameters()
+    opt = torch.optim.AdamW(groups, lr=base["lr"], weight_decay=dscfg["weight_decay"])
     total_steps = epochs * len(loaders["train"])
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps)  # per-step ASSUMPTION
     select_key = "accuracy" if task == "multiclass" else "f1_micro"  # ASSUMPTION: micro-F1 for selection
@@ -133,6 +153,8 @@ def main():
               "channels": channels if args.variant == "inceptive" else None, "hf_id": hf_id,
               "seed": args.seed, "epochs": epochs, "select_key": select_key,
               "assumptions": {"heads": heads, "attn_dropout": attn_do, "inception_dropout": inc_do},
+              "experiment": {"pool": args.pool, "head_lr": args.head_lr, "official": args.official,
+                             "kernel_sizes": list(kernels)},
               "best": best, "history": history}
     out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"FINAL test {select_key} = {best['test'][select_key]:.2f} "
