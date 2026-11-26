@@ -77,3 +77,54 @@ prep_caves()
 for pending in ("bangla", "ohsumed"):
     if not any((RAW / pending).glob("*")):
         print(f"[{pending}] raw folder is empty, not processed yet")
+
+
+OHSUMED_LABELS = [f"C{i:02d}" for i in range(1, 24)]
+BANGLA_LABELS = ["fear", "anger", "sadness", "disgust", "joy", "surprise"]
+
+
+def prep_ohsumed():
+    """Raw files: the authors' repo (data/ohsumed/{train,test}.csv), columns [File Contents, C01..C23].
+    No official val split: like the authors' notebook, 20% of train becomes val
+    (sklearn train_test_split, test_size=0.2, random_state=42)."""
+    src = RAW / "ohsumed"
+    if not (src / "train.csv").exists():
+        print("[ohsumed] raw files missing, skipping")
+        return
+    from sklearn.model_selection import train_test_split
+    raw = {s: pd.read_csv(src / f"{s}.csv") for s in ("train", "test")}
+    for s, df in raw.items():
+        assert list(df.columns[1:]) == OHSUMED_LABELS, f"ohsumed/{s}: unexpected columns {list(df.columns)}"
+    tr, va = train_test_split(raw["train"], test_size=0.2, random_state=42)
+    splits = {}
+    for s, df in (("train", tr), ("val", va), ("test", raw["test"])):
+        df = df.rename(columns={df.columns[0]: "text"}).reset_index(drop=True)
+        df["text"] = df["text"].astype(str)
+        df.insert(0, "id", [f"{s}{i}" for i in range(len(df))])
+        splits[s] = df[["id", "text"] + OHSUMED_LABELS]
+    save("ohsumed", splits, OHSUMED_LABELS, "multilabel")
+    allm = pd.concat(splits.values())[OHSUMED_LABELS]
+    print(f"    avg labels/doc: {allm.sum(axis=1).mean():.3f}  (paper: 1.66)")
+    print(f"    avg words/doc: {pd.concat(splits.values())['text'].str.split().str.len().mean():.1f}")
+
+
+def prep_bangla():
+    """Raw files: the authors' repo (data/bangla-emotion-recognition/{train,val,test}.csv),
+    columns [text_bangla, text_banglish, Label, label]; we use text_bangla and the numeric label."""
+    src = RAW / "bangla"
+    if not (src / "train.csv").exists():
+        print("[bangla] raw files missing, skipping")
+        return
+    splits = {}
+    for s in ("train", "val", "test"):
+        df = pd.read_csv(src / f"{s}.csv", encoding="utf-8-sig")
+        pairs = set(zip(df["label"], df["Label"]))
+        assert pairs <= {(i, n) for i, n in enumerate(BANGLA_LABELS)}, f"bangla/{s}: unexpected labels {pairs}"
+        splits[s] = pd.DataFrame({"text": df["text_bangla"].astype(str), "label": df["label"].astype(int)})
+    save("bangla", splits, BANGLA_LABELS, "multiclass")
+    for s, df in splits.items():
+        print(f"    {s}: {df.label.value_counts().sort_index().to_dict()}")
+
+
+prep_ohsumed()
+prep_bangla()
