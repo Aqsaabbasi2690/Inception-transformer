@@ -6,7 +6,6 @@ An independent reimplementation and evaluation of
 [authors' code](https://github.com/asif-shahriar11/inceptive-transformer) and a small improvement (masked mean pooling).
 All credit for the method goes to the paper's authors.
 
-**Full report:** [docs/InceptiveTransformers_Report.pdf](docs/InceptiveTransformers_Report.pdf)
 
 ## What I did
 
@@ -124,4 +123,5 @@ The code in this repository is released under the MIT License (see `LICENSE`). T
 }
 ```
 
-Author of this reproduction: Aqsa Abbasi.
+**Full report:** [docs/InceptiveTransformers_Report.pdf](docs/InceptiveTransformers_Report.pdf)
+
