@@ -37,25 +37,24 @@ dump_yaml("base.yaml", {
     "seeds": list(range(10)),
     "inception_kernel_sizes": [2, 3, 5, 7],   # Section 3.2.2
     "dense_dim": 512,                          # Fig. 2
-    # --- NOT specified in the paper: decide and record here ---
-    "num_attention_heads": "TODO",
-    "attention_dropout": "TODO",
-    "inception_dropout": "TODO",
-    "warmup_steps": "TODO",
+    # --- not specified in the paper: assumptions used in this study ---
+    "num_attention_heads": 8,         # assumption: not stated in the paper
+    "attention_dropout": 0.1,         # assumption: not stated in the paper
+    "inception_dropout": 0.3,         # as in the authors' notebooks
+    "warmup_steps": 0,                 # no warmup (not stated in the paper)
 })
 
-# NOTE: the paper does not give checkpoint names. All are best guesses (base size,
-# 768-d, as in Fig. 2) and must be VERIFIED against the Hugging Face Hub.
+# The paper does not give checkpoint names; these base-size (768-d, Fig. 2) checkpoints were used.
 dump_yaml("models.yaml", {
-    "BERTweet":      {"hf_id": "vinai/bertweet-base", "status": "VERIFY"},
-    "RoBERTa":       {"hf_id": "roberta-base", "status": "VERIFY"},
-    "DeBERTa-v3":    {"hf_id": "microsoft/deberta-v3-base", "status": "VERIFY"},
-    "ModernBERT":    {"hf_id": "answerdotai/ModernBERT-base", "status": "VERIFY"},
-    "BioBERT":       {"hf_id": "dmis-lab/biobert-v1.1", "status": "VERIFY"},
-    "BioBERT-Large": {"hf_id": "dmis-lab/biobert-large-cased-v1.1", "status": "VERIFY"},
-    "CT-BERT":       {"hf_id": "digitalepidemiologylab/covid-twitter-bert-v2", "status": "VERIFY"},
-    "BanglaBERT":    {"hf_id": "csebuetnlp/banglabert", "status": "VERIFY"},
-    "XLM-R":         {"hf_id": "xlm-roberta-base", "status": "VERIFY"},
+    "BERTweet":      {"hf_id": "vinai/bertweet-base", "status": "used in this study"},
+    "RoBERTa":       {"hf_id": "roberta-base", "status": "used in this study"},
+    "DeBERTa-v3":    {"hf_id": "microsoft/deberta-v3-base", "status": "used in this study"},
+    "ModernBERT":    {"hf_id": "answerdotai/ModernBERT-base", "status": "used in this study"},
+    "BioBERT":       {"hf_id": "dmis-lab/biobert-v1.1", "status": "used in this study"},
+    "BioBERT-Large": {"hf_id": "dmis-lab/biobert-large-cased-v1.1", "status": "not run (compute)"},
+    "CT-BERT":       {"hf_id": "digitalepidemiologylab/covid-twitter-bert-v2", "status": "used in this study"},
+    "BanglaBERT":    {"hf_id": "csebuetnlp/banglabert", "status": "not run (compute)"},
+    "XLM-R":         {"hf_id": "xlm-roberta-base", "status": "used in this study"},
 })
 
 # channels = best inception output channels per model (from Tables 2 and 3)

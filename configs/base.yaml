@@ -26,7 +26,7 @@ inception_kernel_sizes:
 - 5
 - 7
 dense_dim: 512
-num_attention_heads: TODO
-attention_dropout: TODO
-inception_dropout: TODO
-warmup_steps: TODO
+num_attention_heads: 8   # assumption: not stated in the paper
+attention_dropout: 0.1   # assumption: not stated in the paper
+inception_dropout: 0.3   # as in the authors' notebooks
+warmup_steps: 0          # no warmup (not stated in the paper)

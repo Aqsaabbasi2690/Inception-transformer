@@ -1,4 +1,4 @@
-﻿# Reproducing Inceptive Transformers (EMNLP 2025) on a single GPU
+# Reproducing Inceptive Transformers (EMNLP 2025) on a single GPU
 
 An independent reimplementation and evaluation of
 [*Inceptive Transformers: Enhancing Contextual Representations through Multi-Scale Feature Learning Across Domains and Languages*](https://aclanthology.org/2025.emnlp-main.1312/)
@@ -78,6 +78,7 @@ The demo needs the four demo checkpoints, trained with `scripts\train_demo.ps1` 
 | `src/expflags.py` | experiment options shared by training and the sweep runner |
 | `scripts/download_data.py`, `scripts/prepare_data.py` | download and convert the five datasets |
 | `scripts/run_sweep.py` | resumable runner over datasets, models, variants and seeds |
+| `src/stats_test.py`, `scripts/aggregate.py` | paired Wilcoxon tests and paper-vs-reproduction tables |
 | `scripts/run_plan.ps1`, `run_experiments.ps1`, `run_followup.ps1` | the exact run plans used for the report |
 | `scripts/train_demo.ps1`, `app/app.py` | demo checkpoints and the Gradio app |
 | `configs/` | paper hyperparameters per dataset, model IDs |
@@ -88,6 +89,7 @@ The demo needs the four demo checkpoints, trained with `scripts\train_demo.ps1` 
 
 ```powershell
 python -m venv .venv
+# install PyTorch with CUDA for your GPU first: https://pytorch.org/get-started/locally/
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts\download_data.py      # TweetEval + CAVES
 # OHSUMED and Bangla: download data/ohsumed and data/bangla-emotion-recognition from the authors'
@@ -95,6 +97,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\prepare_data.py
 .\.venv\Scripts\python.exe scripts\run_sweep.py --datasets irony --models BERTweet --seeds 0 1 2
 .\.venv\Scripts\python.exe scripts\run_sweep.py --datasets irony --models BERTweet --variants inceptive --pool masked
+.\.venv\Scripts\python.exe -m src.stats_test      # paired Wilcoxon tests behind the report's tables
 ```
 
 ## Limitations
@@ -104,6 +107,10 @@ python -m venv .venv
   of the paper were not reproduced.
 - Some hyperparameters are not given in the paper (attention heads, head dropout, scheduler period); they are
   marked as assumptions in `configs/base.yaml` and the report.
+
+## License
+
+The code in this repository is released under the MIT License (see `LICENSE`). The datasets are not included and keep their own licences.
 
 ## Citation
 

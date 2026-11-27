@@ -1,27 +1,27 @@
 BERTweet:
   hf_id: vinai/bertweet-base
-  status: VERIFY
+  status: used in this study
 RoBERTa:
   hf_id: roberta-base
-  status: VERIFY
+  status: used in this study
 DeBERTa-v3:
   hf_id: microsoft/deberta-v3-base
-  status: VERIFY
+  status: used in this study
 ModernBERT:
   hf_id: answerdotai/ModernBERT-base
-  status: VERIFY
+  status: used in this study
 BioBERT:
   hf_id: dmis-lab/biobert-v1.1
-  status: VERIFY
+  status: used in this study
 BioBERT-Large:
   hf_id: dmis-lab/biobert-large-cased-v1.1
-  status: VERIFY
+  status: not run (compute)
 CT-BERT:
   hf_id: digitalepidemiologylab/covid-twitter-bert-v2
-  status: VERIFY
+  status: used in this study
 BanglaBERT:
   hf_id: csebuetnlp/banglabert
-  status: VERIFY
+  status: not run (compute)
 XLM-R:
   hf_id: xlm-roberta-base
-  status: VERIFY
+  status: used in this study

@@ -47,6 +47,9 @@ def load(ds):
         if "_subset" in f.name:
             continue
         r = json.loads(f.read_text(encoding="utf-8"))
+        e = r.get("experiment", {})  # skip improvement experiments (E1-E4): paper version only
+        if e.get("pool", "mean") != "mean" or e.get("head_lr") or e.get("official"):
+            continue
         k, b = r["select_key"], r["best"]
         rows.append(dict(model=r["model"], variant=r["variant"], channels=r["channels"],
                          seed=r["seed"], test=b["test"][k], val=b["val"][k],
