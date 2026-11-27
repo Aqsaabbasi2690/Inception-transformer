@@ -12,3 +12,4 @@ sentencepiece
 protobuf
 accelerate
 emoji
+gradio>=5.20,<6
